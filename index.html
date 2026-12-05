@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no">
+<title>حساب کلینر</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><img src="logo.png" alt=""><div><h1>حساب کلینر</h1><small id="sub">پاک‌سازی و بررسی گوشی</small></div></header>
+
+<main>
+<section id="home">
+  <div class="gauge">
+    <svg viewBox="0 0 120 120"><circle cx="60" cy="60" r="52" class="track"/><circle cx="60" cy="60" r="52" class="bar" id="arc"/></svg>
+    <div class="center"><b id="pct">—</b><span>حافظه‌ی پر</span></div>
+  </div>
+  <p class="muted mid" id="storeLine">&nbsp;</p>
+  <div class="card" id="permCard" hidden><p>برای اسکن و پاک‌سازی، دسترسی به حافظه لازم است.</p><button class="primary" data-act="perm">دادن دسترسی</button></div>
+  <button class="primary big" id="scanBtn" data-act="scan">اسکن حافظه</button>
+  <div class="card">
+    <div class="line"><span>رم</span><span id="ramLine" class="muted">—</span></div>
+    <div class="meter"><i id="ramBar"></i></div>
+    <button data-act="boost">بستن برنامه‌های پس‌زمینه</button>
+  </div>
+</section>
+
+<section id="files" hidden>
+  <div id="groups"><div class="empty">اول از صفحه‌ی خانه اسکن کنید.</div></div>
+</section>
+
+<section id="apps" hidden>
+  <div class="card" id="usageCard" hidden><p>برای دیدن حجم واقعی و کش برنامه‌ها، «دسترسی به آمار استفاده» را روشن کنید.</p><button data-act="screen" data-type="usage">باز کردن تنظیمات</button></div>
+  <button data-act="screen" data-type="storage">تنظیمات حافظه‌ی گوشی</button>
+  <div id="appList"></div>
+</section>
+
+<section id="health" hidden><div id="issues"></div></section>
+</main>
+
+<div id="cleanBar" hidden><button class="primary" data-act="clean" id="cleanBtn"></button></div>
+
+<nav>
+  <button data-tab="home" class="on">خانه</button>
+  <button data-tab="files">فایل‌ها</button>
+  <button data-tab="apps">برنامه‌ها</button>
+  <button data-tab="health">مشکلات</button>
+</nav>
+
+<div id="modal" hidden><div class="box"><p id="modalText"></p><button class="danger" id="yes">بله، حذف شود</button><button id="no">انصراف</button></div></div>
+<div id="busy" hidden><div class="spin"></div><p id="busyText"></p></div>
+<div id="toast" hidden></div>
+<script src="app.js"></script>
+</body></html>
